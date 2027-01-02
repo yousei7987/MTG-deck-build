@@ -428,13 +428,17 @@ button.badge:hover{filter:brightness(.97)}
 @media (max-width:760px){body:has(.list1 .grp) #jump{display:flex}.grow{grid-template-columns:86px minmax(0,1fr) 44px 56px}
 .chart .ptable th,.chart .ptable td{white-space:normal;padding:6px 3px;font-size:11px}}
 @media (hover:none){.preview,.tip{display:none!important}}
-.stars{display:inline-flex;margin-right:5px;vertical-align:middle}.st{border:0;background:none;padding:0;font-size:12px;line-height:1;color:var(--border)}.st.on{color:#e0a800}.st:hover:enabled{background:none}
+.stars{display:inline-flex;margin-right:5px;vertical-align:middle}.rstar{border:0;background:none;padding:0;font-size:12px;line-height:1;color:var(--border)}.rstar.on{color:#e0a800}.rstar:hover:enabled{background:none}
 button:disabled{opacity:.4;cursor:default}
 .group-h{justify-content:flex-start;align-items:center;gap:10px}
 .list1 .grp>.group-h,.panel.list>.zone-h{position:sticky;top:var(--sh,0px);z-index:5;background:var(--surface);margin:0;padding:8px 4px}
 .title-in{font:inherit;color:inherit;width:100%;background:var(--bg);border:1px solid var(--accent);border-radius:8px;padding:0 6px}
 .crow2.tok{cursor:pointer}td[data-filter]:hover{background:var(--accent-soft)}
 @media (min-width:1200px){.list1 .crow2:not(.tok){grid-template-columns:minmax(320px,1.6fr) minmax(0,1fr) minmax(0,1fr) 40px 18px 96px var(--acts-w,auto)}}
+.dart{height:96px;object-position:50% 18%}[class*="rail"] img{object-position:50% 18%}
+.tot{white-space:nowrap}.toggles{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end;padding-top:6px}
+.stars{border:1px solid var(--border);border-radius:8px;padding:0 3px}.rstar{padding:5px 3px;cursor:pointer}
+.ib{width:22px;height:22px}.ib svg{width:14px;height:14px}
 </style>
 </head>
 <body>
@@ -2970,12 +2974,13 @@ function renderMain() {
     <section class="panel hero">
         <div class="h-title"><h1 data-action="deck-rename" title="クリックで名前を変更">${esc(d.name)}</h1></div>
         <div class="h-acts row" style="align-items:center">
+        <span class="badge tot ${n === 100 ? 'ok' : 'bad'}">合計<b>${n}</b>枚</span>
         ${(s.tab || 'list') === 'list' ? '<span class="lsearch"><span class="muted small" id="lqInfo"></span><input type="search" id="lq" data-keep="lq" placeholder="デッキ内を検索" autocomplete="off" aria-label="デッキ内を検索"></span>' : ''}
         <button class="primary" data-action="open-add">デッキ編集</button>
         <div class="menu">
           <button data-action="menu" aria-label="その他">…</button>
           <div class="menu-pop" id="deckMenu">
-            <button data-action="deck-rename">名前を変更</button>
+            
             <button data-action="deck-dup">複製</button>
             <button data-action="text-import">テキストで取り込み</button>
             <button data-action="text-export">テキストで書き出し</button>
@@ -2988,7 +2993,7 @@ function renderMain() {
           ${cmds.length < 2 ? `<button class="sm" data-action="cmd-set">${cmds.length ? '＋2人目（パートナー等）' : '統率者を設定'}</button>` : ''}
         </div>
         <div class="badges">
-          <span class="badge ${n === 100 ? 'ok' : 'bad'}">合計<b>${n}</b>枚</span>
+          
           <button class="badge ${problems ? 'bad' : 'ok'}" data-action="checks-toggle" aria-expanded="${s.showChecks}"><b>${problems || '✓'}</b>${problems ? '件の問題' : '問題なし'}　${s.showChecks ? '▲ 閉じる' : '▼ チェック'}</button>
         </div>
         ${s.showChecks ? `<ul class="checks h-checks">${checks.map(([k, m]) => `<li class="${k}"><span class="ic">${k === 'ok' ? '✓' : k === 'warn' ? '!' : '✕'}</span><span>${esc(m)}</span></li>`).join('')}</ul>` : ''}
@@ -2996,6 +3001,7 @@ function renderMain() {
     <nav class="tabs">
       ${[['list','リスト'],['analysis','分析'],['prob','確率'],['hand','初手'],['memo',`メモ${memoOpen ? `（${memoOpen}）` : ''}`],['history','履歴']].map(([k, l]) => `<button class="tab ${s.tab === k ? 'on' : ''}" data-action="tab" data-tab="${k}">${l}</button>`).join('')}
     </nav>
+      ${(s.tab || 'list') === 'list' ? `<div class="toggles"><label class="row small muted" style="gap:6px"><input type="checkbox" data-action="btn-rc" ${s.btnRC ? 'checked' : ''}> 役割タグ・画像修正</label><label class="row small muted" style="gap:6px"><input type="checkbox" data-action="btn-shop" ${s.btnShop ? 'checked' : ''}> 価格確認</label><label class="row small muted" style="gap:6px"><input type="checkbox" data-action="btn-edit" ${s.btnEdit ? 'checked' : ''}> デッキ編集関連</label></div>` : ''}
    </div>
     <div id="tabBody">${({ analysis:viewAnalysis, prob:viewProb, hand:viewHand, memo:viewMemo, history:viewHistory }[s.tab] || viewList)(d)}</div>`;
   for (const [k, v] of Object.entries(keep)) { const i = $(`#main [data-keep="${k}"]`); if (i) { if (i.type === 'checkbox') i.checked = v; else i.value = v; } }
@@ -3034,9 +3040,6 @@ function viewList(d) {
     ${s.filter ? `<span class="fchip">絞り込み：${esc(filterLabel(s.filter))}${s.filter[0] === 'kw' ? `<a href="${kwUrl(s.filter[1])}" target="_blank" rel="noopener" class="small">Wiki↗</a>` : ''}<button data-action="filter-clear" aria-label="解除">✕</button></span><span class="muted small">${count}枚</span>` : ''}
     <span class="spacer"></span>
     ${s.showOwned && unowned ? `<button class="sm" data-action="unowned-to-memo">未所持${unowned}種類を購入メモへ</button>` : ''}
-    <label class="row small muted" style="gap:6px"><input type="checkbox" data-action="btn-rc" ${s.btnRC ? 'checked' : ''}> 役割タグ・画像修正</label>
-    <label class="row small muted" style="gap:6px"><input type="checkbox" data-action="btn-shop" ${s.btnShop ? 'checked' : ''}> 価格確認</label>
-    <label class="row small muted" style="gap:6px"><input type="checkbox" data-action="btn-edit" ${s.btnEdit ? 'checked' : ''}> デッキ編集関連</label>
   </div>`;
   const nb = (s.showOwned ? 1 : 0) + (s.btnRC ? 2 : 0) + (s.btnShop ? 1 : 0) + (s.btnEdit ? 2 : 0);
   const cloudNote = cardShare.newer() ? `<div class="notice">PCで取得したカードデータが同期先にあります（${(cardShare.cloud.count || 0).toLocaleString()}件・${(cardShare.cloud.size / 1e6).toFixed(1)}MB）。<button class="sm primary" data-action="cards-pull" ${cardShare.busy ? 'disabled' : ''}>${cardShare.busy ? '受け取り中…' : '受け取る'}</button></div>` : '';
@@ -3044,9 +3047,9 @@ function viewList(d) {
     ? `<div class="notice">種族の日本語表示などには、カードデータの再取得が必要です（今のままでも使えます）。<button class="sm" data-action="open-data">カードデータを開く</button></div>` : '';
   const empty = !d.cards.length ? `<div class="empty">まだカードがありません。<br>「デッキ編集」または <kbd>/</kbd> キーで追加できます。${s.cards.length ? '' : '<br><br>先に左下の「カードデータ」でカードデータを取得してください。'}</div>` : '';
   const mb = [...maybeOf(d)].sort(listCmp(''));
-  const mbHtml = mb.length ? `<section class="panel list" style="margin-top:14px;--acts-w:${nb * 31}px"><div class="zone-h"><b>検討中</b><span class="muted small">${mb.length}枚（100枚には数えません）</span></div><div class="list1"><div class="grp" data-grp="maybe">${mb.map(e => rowHtml(e, 'maybe', true)).join('')}</div></div></section>` : '';
-  const landPanel = landHtml ? `<section class="panel list" style="margin-top:14px;--acts-w:${nb * 31}px"><div class="zone-h"><b>土地</b><span class="muted small">合計${cards.filter(e => cardModel.primaryType(store.card(e)) === '土地').reduce((t, e) => t + e.n, 0)}枚</span><span class="spacer"></span>${sortBtns(d, 'land')}</div><div class="list1 nohead">${landHtml}</div></section>` : '';
-  return `${cloudNote}${needRefetch}<section class="panel list" style="--acts-w:${nb * 31}px">${bar}${empty}<div class="list1">${body}</div></section>${landPanel}${mbHtml}${tokenPanel(d)}`;
+  const mbHtml = mb.length ? `<section class="panel list" style="margin-top:14px;--acts-w:${nb * 25}px"><div class="zone-h"><b>検討中</b><span class="muted small">${mb.length}枚（100枚には数えません）</span><span class="spacer"></span><button class="sm" data-action="maybe-hide">${lsGet('edh.hideMaybe',false)?'表示':'非表示'}</button></div><div class="list1" ${lsGet('edh.hideMaybe',false)?'hidden':''}><div class="grp" data-grp="maybe">${mb.map(e => rowHtml(e, 'maybe', true)).join('')}</div></div></section>` : '';
+  const landPanel = landHtml ? `<section class="panel list" style="margin-top:14px;--acts-w:${nb * 25}px"><div class="zone-h"><b>土地</b><span class="muted small">合計${cards.filter(e => cardModel.primaryType(store.card(e)) === '土地').reduce((t, e) => t + e.n, 0)}枚</span><span class="spacer"></span>${sortBtns(d, 'land')}</div><div class="list1 nohead">${landHtml}</div></section>` : '';
+  return `${cloudNote}${needRefetch}<section class="panel list" style="--acts-w:${nb * 25}px">${bar}${empty}<div class="list1">${body}</div></section>${landPanel}${mbHtml}${tokenPanel(d)}`;
 }
 
 /** ソートの取り消し：ソート後にデッキが変わっていなければ「元に戻す」を出す */
@@ -3073,7 +3076,7 @@ function tokenPanel(d) {
   }
   if (!d.cards.length) return '';
   const list = [...m.values()].sort((a, b) => a.name.localeCompare(b.name));
-  return `<section class="panel list" style="margin-top:14px"><div class="zone-h"><b>トークン</b><span class="muted small">合計${list.length}枚</span><span class="spacer"></span><button class="sm" data-action="tok-hide">${lsGet('edh.hideTok',false)?'表示':'非表示'}</button><button class="sm" data-action="token-refresh" ${tokBusy ? 'disabled' : ''}>${tokBusy ? '確認中…' : '更新'}</button></div>
+  return `<section class="panel list" style="margin-top:14px"><div class="zone-h"><b>トークン</b><span class="muted small">合計${list.length}枚</span><span class="spacer"></span><button class="sm" data-action="token-refresh" ${tokBusy ? 'disabled' : ''}>${tokBusy ? '確認中…' : '更新'}</button><button class="sm" data-action="tok-hide">${lsGet('edh.hideTok',false)?'表示':'非表示'}</button></div>
     ${list.length ? '' : '<div class="muted small" style="padding:10px 4px">トークンを出すカードはまだありません。</div>'}
     <div class="list1" ${lsGet('edh.hideTok',false)?'hidden':''}>${list.map(t => `<div class="crow2 tok" data-tid="${esc(t.id)}">
       <div class="nm"><b>${esc(tokenJa(t.name))}</b>${tokenJa(t.name) !== t.name ? `<span class="en">${esc(t.name)}</span>` : ''}</div>
@@ -3102,7 +3105,7 @@ function rowHtml(e, zone = 'main', drag = false) {
   const own = isOwned(e), showOwn = store.s.showOwned && !c?.basic;
   const kws = visibleKw(c?.kw || []);
   return `<div class="crow2 ${drag ? 'drag' : ''}" data-id="${esc(e.id)}" data-zone="${zone}" ${drag ? 'draggable="true"' : ''}>
-    <div class="nm"><span class="stars">${[1,2,3].map(v=>`<button class="st ${(e.rate||0)>=v?'on':''}" data-action="rate" data-v="${v}" aria-label="評価${v}">★</button>`).join('')}</span><a href="${wikiUrl(ja, en)}" target="_blank" rel="noopener" data-preview draggable="false">${esc(ja || en)}</a>${ja ? `<span class="en">${esc(en)}</span>` : ''}</div>
+    <div class="nm"><span class="stars" data-action="noop">${[1,2,3].map(v=>`<button class="rstar ${(e.rate||0)>=v?'on':''}" data-action="rate" data-v="${v}" aria-label="評価${v}">★</button>`).join('')}</span><a href="${wikiUrl(ja, en)}" target="_blank" rel="noopener" data-preview draggable="false">${esc(ja || en)}</a>${ja ? `<span class="en">${esc(en)}</span>` : ''}</div>
     <div class="kws" ${kws.length ? `data-tip="${esc(kws.map(kwLabel).join('、'))}"` : ''}>${kws.map(k => `<button class="kw" data-action="filter-kw" data-k="${esc(k)}" draggable="false">${esc(kwLabel(k))}</button>`).join('')}</div>
     <div class="rls" ${roles.length ? `data-tip="${esc(roles.map(roleLabel).join('、'))}"` : ''}>${roles.map(r => `<button class="rl ${e.roles ? 'edited' : ''}" data-action="filter-role" data-k="${r}" draggable="false">${esc(roleLabel(r))}</button>`).join('')}</div>
     <div class="pt">${cardModel.isCreature(c) && c.p != null ? `${esc(c.p)}/${esc(c.t)}` : ''}</div>
@@ -3141,7 +3144,7 @@ function earlyPanel(list) {
 }
 /** 役割ごとのマナ総量の偏り */
 function roleCmcPanel(list) {
-  const rows = ROLES.map(r => {
+  const rows = rowOrder().map(k => ROLES.find(r => r.key === k)).filter(Boolean).map(r => {
     const xs = list.filter(e => entry.roles(e).includes(r.key) && store.card(e) && !cardModel.isLand(store.card(e))).map(e => store.card(e).cmc);
     if (!xs.length) return '';
     const b = [xs.filter(x => x <= 2).length, xs.filter(x => x > 2 && x <= 4).length, xs.filter(x => x > 4).length];
@@ -3185,19 +3188,19 @@ function viewAnalysis(d) {
   // マナ基盤
   const mb = manaBase(list, ci), pct = v => `${Math.round(v * 100)}%`;
   const manaPanel = `<div class="panel chart" style="grid-column:1/-1"><h3>マナ基盤<span>土地 ${mb.lands}枚</span></h3>
-    ${mb.rows.length ? `<table class="ptable"><thead><tr><th>色</th><th>シンボル</th><th>土地</th><th>マナ2以下のシンボル</th></tr></thead><tbody>
-      ${mb.rows.map(r => `<tr><td data-filter="sym:${r.k}">${ui.pips(`{${r.k}}`, true)} ${COLORS.find(c => c[0] === r.k)[1]}</td><td data-filter="sym:${r.k}">${r.sym}（${pct(r.symPct)}）</td><td data-filter="ids:${r.k}の土地|${list.filter(e=>{const c=store.card(e);return c&&cardModel.isLand(c)&&pmIn(c,ci).includes(r.k)}).map(e=>e.id)}">${r.land}（${pct(r.landPct)}）</td><td data-filter="ids:マナ2以下の${r.k}|${list.filter(e=>{const c=store.card(e);return c&&!cardModel.isLand(c)&&c.cmc<=2&&FILTERS.sym(c,r.k)}).map(e=>e.id)}">${list.reduce((t,e)=>{const c=store.card(e);return c&&!cardModel.isLand(c)&&c.cmc<=2?t+e.n*(c.mc.match(/\{[^}]+\}/g)||[]).filter(x=>x.includes(r.k)).length:t},0)}</td></tr>`).join('')}
+    ${mb.rows.length ? `<table class="ptable"><thead><tr><th>色</th><th>土地</th><th>シンボル</th><th>総マナ2以下のシンボル</th><th>1枚の最大シンボル数</th></tr></thead><tbody>
+      ${mb.rows.map(r => `<tr><td data-filter="sym:${r.k}">${ui.pips(`{${r.k}}`, true)} ${COLORS.find(c => c[0] === r.k)[1]}</td><td data-filter="ids:${r.k}の土地|${list.filter(e=>{const c=store.card(e);return c&&cardModel.isLand(c)&&pmIn(c,ci).includes(r.k)}).map(e=>e.id)}">${r.land}（${pct(r.landPct)}）</td><td data-filter="sym:${r.k}">${r.sym}（${pct(r.symPct)}）</td><td data-filter="ids:マナ2以下の${r.k}|${list.filter(e=>{const c=store.card(e);return c&&!cardModel.isLand(c)&&c.cmc<=2&&FILTERS.sym(c,r.k)}).map(e=>e.id)}">${list.reduce((t,e)=>{const c=store.card(e);return c&&!cardModel.isLand(c)&&c.cmc<=2?t+e.n*(c.mc.match(/\{[^}]+\}/g)||[]).filter(x=>x.includes(r.k)).length:t},0)}</td>${(()=>{const q=list.map(e=>{const c=store.card(e);return [e.id,c&&!cardModel.isLand(c)?(c.mc.match(/\{[^}]+\}/g)||[]).filter(x=>x.includes(r.k)).length:0]}),m=Math.max(0,...q.map(x=>x[1]));return `<td data-filter="ids:${r.k}が最大の${m}個|${m?q.filter(x=>x[1]===m).map(x=>x[0]):''}">${m}</td>`})()}</tr>`).join('')}
     </tbody></table>` : '<div class="muted small">データなし</div>'}</div>`;
   const bar = maybeOf(d).length ? `<div class="listbar" style="padding:0 0 10px"><label class="row small muted" style="gap:6px"><input type="checkbox" data-action="with-maybe" ${s.withMaybe ? 'checked' : ''}> 検討中（${maybeOf(d).length}枚）も含めて見る</label></div>` : '';
   return `${bar}<div class="tiles">${tiles.map(([l, v]) => `<div class="tile"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('')}</div>
   <div class="charts">
-    ${manaPanel}${guide}${tribePanel(A)}
+    ${manaPanel}${rampPanel(list)}${guide}${tribePanel(A)}
     ${chart.donut('種類の割合', LIST_ORDER.filter(t => t !== '不明').map(t => ({ k:t, l:hk(t), v:A.types[t] || 0, c:TYPE_COLOR[t] || 'var(--cC)' })), 'type')}
     ${chart.donut('マナシンボルの色', COLORS.map(([k, l]) => ({ k, l, v:A.sym[k] || 0, c:MANA_COLOR[k] })), 'sym', SYM_NOTE)}
     ${chart.donut('マナを出せるカードの色', COLORS.map(([k, l]) => ({ k, l, v:A.prod[k] || 0, c:MANA_COLOR[k] })), 'prod')}
     ${chart.vbar('マナ総量の分布（土地除く）', curveL, [{ data:A.curve, c:'var(--s1)' }], 'cmc', 'クリックで絞り込み')}
     ${chart.vbar('パワー／タフネスの分布', curveL, [{ name:'パワー', data:A.pow, c:'var(--s1)' }, { name:'タフネス', data:A.tou, c:'var(--s2)' }], null, A.varPT ? `*を含む${A.varPT}枚は除外` : '')}
-    ${rampPanel(list)}${earlyPanel(list)}${roleCmcPanel(list)}
+    ${roleCmcPanel(list)}
   </div>`;
 }
 
@@ -3379,6 +3382,8 @@ const rowEntry = el => { const r = el.closest('[data-id]'); if (!r) return null;
 const touch = s => { const d = s.decks.find(x => x.id === s.curId); delete d.auto; };
 
 const actions = {
+  'maybe-hide': () => { lsSet('edh.hideMaybe', !lsGet('edh.hideMaybe', false)); store.update(()=>{}, { persist:false }); },
+  noop: () => {},
   rate: el => { const e = rowEntry(el); store.update(s => { const v = +el.dataset.v; e.rate = e.rate === v ? 0 : v; touch(s); }); },
   'tok-hide': () => { lsSet('edh.hideTok', !lsGet('edh.hideTok', false)); store.update(()=>{}, { persist:false }); },
   'src-img': el => openImage(store.deck.cards.find(e => e.id === el.dataset.pid)),
@@ -3404,7 +3409,7 @@ const actions = {
     ui.toast(`「${d.name}」を削除しました`, { label:'元に戻す', run:() => store.update(s => { s.decks.splice(idx, 0, d); s.curId = d.id; }) });
   },
   menu: () => $('#deckMenu').classList.toggle('open'),
-  tab: el => store.update(s => { s.tab = el.dataset.tab; }, { persist:false }),
+  tab: el => { store.update(s => { s.tab = el.dataset.tab; }, { persist:false }); requestAnimationFrame(() => scrollTo(0, 0)); },
   'filter-kw': el => { store.update(s => { s.filter = ['kw', el.dataset.k]; }, { persist:false }); requestAnimationFrame(() => scrollTo(0, 0)); },
   'filter-role': el => { store.update(s => { s.filter = ['role', el.dataset.k]; }, { persist:false }); requestAnimationFrame(() => scrollTo(0, 0)); },
   'tribe-name': async el => { const t = el.dataset.t, v = await ui.ask({ title:`「${t}」の日本語名`, message:'入力した名前は、分析とトークン名に使います（ほかの端末にも同期）。空にすると元に戻ります。', input:userTribe(t) || '' }); if (v == null) return; store.update(s => { if (v) s.names[`t:${t}`] = { ja:v }; else delete s.names[`t:${t}`]; }); },
