@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EDHデッキ管理</title>
+<title>MTGデッキ管理</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="EDHデッキ">
+<meta name="apple-mobile-web-app-title" content="MTGデッキ">
 <style>
 /* ===== テーマ ===== */
 :root{
@@ -417,6 +417,17 @@ button.badge:hover{filter:brightness(.97)}
   .grow{grid-template-columns:86px minmax(0,1fr) 104px}
   .hist{grid-template-columns:1fr}
 }
+.dart{width:100%;height:64px;object-fit:cover;border-radius:8px}
+.list1 .grp{border:1px solid var(--border);border-radius:10px;padding:6px;margin-bottom:12px}.gsort{display:inline-flex;gap:4px;margin-left:auto}
+.star,.src{background:none;border:0;padding:0 4px 0 0;color:var(--accent)}.star.s0{color:var(--text-2)}
+.tabs{overflow-y:hidden;touch-action:pan-x;overscroll-behavior:contain}
+.grow{grid-template-columns:100px minmax(30px,1fr) 52px 60px}.gn{text-align:right;font-variant-numeric:tabular-nums}
+#jump{display:none;position:fixed;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));flex-direction:column;gap:8px;z-index:30}
+#jump button{width:44px;height:44px;border-radius:50%}
+.list1 .crow2.tok .srcs{overflow:visible}.list1 .crow2.tok .srcs>span{white-space:normal}
+@media (max-width:760px){body:has(.list1 .grp) #jump{display:flex}.grow{grid-template-columns:86px minmax(0,1fr) 44px 56px}
+.chart .ptable th,.chart .ptable td{white-space:normal;padding:6px 3px;font-size:11px}}
+@media (hover:none){.preview,.tip{display:none!important}}
 </style>
 </head>
 <body>
@@ -1835,9 +1846,10 @@ const v=function(w,x){let s=w;const l=j[x];let e=null,t=0,u=null;const p=[],y={}
 `}return n%2&&r>0?L.substring(0,L.length-n-1)+Array(n+1).join("\u2580"):L.substring(0,L.length-1)};return y.createASCII=function(r,c){if(r=r||1,r<2)return $(c);r-=1,c=typeof c>"u"?r*2:c;const n=y.getModuleCount()*r+c*2,f=c,i=n-c;let g,A,B,M;const T=Array(r+1).join("\u2588\u2588"),b=Array(r+1).join("  ");let C="",L="";for(g=0;g<n;g+=1){for(B=Math.floor((g-f)/r),L="",A=0;A<n;A+=1)M=1,f<=A&&A<i&&f<=g&&g<i&&y.isDark(B,Math.floor((A-f)/r))&&(M=0),L+=M?T:b;for(B=0;B<r;B+=1)C+=L+`
 `}return C.substring(0,C.length-1)},y.renderTo2dContext=function(r,c){c=c||2;const n=y.getModuleCount();for(let f=0;f<n;f++)for(let i=0;i<n;i++)r.fillStyle=y.isDark(f,i)?"black":"white",r.fillRect(i*c,f*c,c,c)},y};v.stringToBytes=function(w){const x=[];for(let d=0;d<w.length;d+=1){const o=w.charCodeAt(d);x.push(o&255)}return x},v.createStringToBytes=function(w,x){const d=(function(){const s=et(w),l=function(){const u=s.read();if(u==-1)throw"eof";return u};let e=0;const t={};for(;;){const u=s.read();if(u==-1)break;const p=l(),y=l(),h=l(),a=String.fromCharCode(u<<8|p),_=y<<8|h;t[a]=_,e+=1}if(e!=x)throw e+" != "+x;return t})(),o=63;return function(s){const l=[];for(let e=0;e<s.length;e+=1){const t=s.charCodeAt(e);if(t<128)l.push(t);else{const u=d[s.charAt(e)];typeof u=="number"?(u&255)==u?l.push(u):(l.push(u>>>8),l.push(u&255)):l.push(o)}}return l}};const k={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},j={L:1,M:0,Q:3,H:2},N={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},O=(function(){const w=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],x=1335,d=7973,o=21522,s={},l=function(e){let t=0;for(;e!=0;)t+=1,e>>>=1;return t};return s.getBCHTypeInfo=function(e){let t=e<<10;for(;l(t)-l(x)>=0;)t^=x<<l(t)-l(x);return(e<<10|t)^o},s.getBCHTypeNumber=function(e){let t=e<<12;for(;l(t)-l(d)>=0;)t^=d<<l(t)-l(d);return e<<12|t},s.getPatternPosition=function(e){return w[e-1]},s.getMaskFunction=function(e){switch(e){case N.PATTERN000:return function(t,u){return(t+u)%2==0};case N.PATTERN001:return function(t,u){return t%2==0};case N.PATTERN010:return function(t,u){return u%3==0};case N.PATTERN011:return function(t,u){return(t+u)%3==0};case N.PATTERN100:return function(t,u){return(Math.floor(t/2)+Math.floor(u/3))%2==0};case N.PATTERN101:return function(t,u){return t*u%2+t*u%3==0};case N.PATTERN110:return function(t,u){return(t*u%2+t*u%3)%2==0};case N.PATTERN111:return function(t,u){return(t*u%3+(t+u)%2)%2==0};default:throw"bad maskPattern:"+e}},s.getErrorCorrectPolynomial=function(e){let t=K([1],0);for(let u=0;u<e;u+=1)t=t.multiply(K([1,H.gexp(u)],0));return t},s.getLengthInBits=function(e,t){if(1<=t&&t<10)switch(e){case k.MODE_NUMBER:return 10;case k.MODE_ALPHA_NUM:return 9;case k.MODE_8BIT_BYTE:return 8;case k.MODE_KANJI:return 8;default:throw"mode:"+e}else if(t<27)switch(e){case k.MODE_NUMBER:return 12;case k.MODE_ALPHA_NUM:return 11;case k.MODE_8BIT_BYTE:return 16;case k.MODE_KANJI:return 10;default:throw"mode:"+e}else if(t<41)switch(e){case k.MODE_NUMBER:return 14;case k.MODE_ALPHA_NUM:return 13;case k.MODE_8BIT_BYTE:return 16;case k.MODE_KANJI:return 12;default:throw"mode:"+e}else throw"type:"+t},s.getLostPoint=function(e){const t=e.getModuleCount();let u=0;for(let h=0;h<t;h+=1)for(let a=0;a<t;a+=1){let _=0;const P=e.isDark(h,a);for(let D=-1;D<=1;D+=1)if(!(h+D<0||t<=h+D))for(let E=-1;E<=1;E+=1)a+E<0||t<=a+E||D==0&&E==0||P==e.isDark(h+D,a+E)&&(_+=1);_>5&&(u+=3+_-5)}for(let h=0;h<t-1;h+=1)for(let a=0;a<t-1;a+=1){let _=0;e.isDark(h,a)&&(_+=1),e.isDark(h+1,a)&&(_+=1),e.isDark(h,a+1)&&(_+=1),e.isDark(h+1,a+1)&&(_+=1),(_==0||_==4)&&(u+=3)}for(let h=0;h<t;h+=1)for(let a=0;a<t-6;a+=1)e.isDark(h,a)&&!e.isDark(h,a+1)&&e.isDark(h,a+2)&&e.isDark(h,a+3)&&e.isDark(h,a+4)&&!e.isDark(h,a+5)&&e.isDark(h,a+6)&&(u+=40);for(let h=0;h<t;h+=1)for(let a=0;a<t-6;a+=1)e.isDark(a,h)&&!e.isDark(a+1,h)&&e.isDark(a+2,h)&&e.isDark(a+3,h)&&e.isDark(a+4,h)&&!e.isDark(a+5,h)&&e.isDark(a+6,h)&&(u+=40);let p=0;for(let h=0;h<t;h+=1)for(let a=0;a<t;a+=1)e.isDark(a,h)&&(p+=1);const y=Math.abs(100*p/t/t-50)/5;return u+=y*10,u},s})(),H=(function(){const w=new Array(256),x=new Array(256);for(let o=0;o<8;o+=1)w[o]=1<<o;for(let o=8;o<256;o+=1)w[o]=w[o-4]^w[o-5]^w[o-6]^w[o-8];for(let o=0;o<255;o+=1)x[w[o]]=o;const d={};return d.glog=function(o){if(o<1)throw"glog("+o+")";return x[o]},d.gexp=function(o){for(;o<0;)o+=255;for(;o>=256;)o-=255;return w[o]},d})(),K=function(w,x){if(typeof w.length>"u")throw w.length+"/"+x;const d=(function(){let s=0;for(;s<w.length&&w[s]==0;)s+=1;const l=new Array(w.length-s+x);for(let e=0;e<w.length-s;e+=1)l[e]=w[e+s];return l})(),o={};return o.getAt=function(s){return d[s]},o.getLength=function(){return d.length},o.multiply=function(s){const l=new Array(o.getLength()+s.getLength()-1);for(let e=0;e<o.getLength();e+=1)for(let t=0;t<s.getLength();t+=1)l[e+t]^=H.gexp(H.glog(o.getAt(e))+H.glog(s.getAt(t)));return K(l,0)},o.mod=function(s){if(o.getLength()-s.getLength()<0)return o;const l=H.glog(o.getAt(0))-H.glog(s.getAt(0)),e=new Array(o.getLength());for(let t=0;t<o.getLength();t+=1)e[t]=o.getAt(t);for(let t=0;t<s.getLength();t+=1)e[t]^=H.gexp(H.glog(s.getAt(t))+l);return K(e,0).mod(s)},o},Y=(function(){const w=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],x=function(s,l){const e={};return e.totalCount=s,e.dataCount=l,e},d={},o=function(s,l){switch(l){case j.L:return w[(s-1)*4+0];case j.M:return w[(s-1)*4+1];case j.Q:return w[(s-1)*4+2];case j.H:return w[(s-1)*4+3];default:return}};return d.getRSBlocks=function(s,l){const e=o(s,l);if(typeof e>"u")throw"bad rs block @ typeNumber:"+s+"/errorCorrectionLevel:"+l;const t=e.length/3,u=[];for(let p=0;p<t;p+=1){const y=e[p*3+0],h=e[p*3+1],a=e[p*3+2];for(let _=0;_<y;_+=1)u.push(x(h,a))}return u},d})(),G=function(){const w=[];let x=0;const d={};return d.getBuffer=function(){return w},d.getAt=function(o){const s=Math.floor(o/8);return(w[s]>>>7-o%8&1)==1},d.put=function(o,s){for(let l=0;l<s;l+=1)d.putBit((o>>>s-l-1&1)==1)},d.getLengthInBits=function(){return x},d.putBit=function(o){const s=Math.floor(x/8);w.length<=s&&w.push(0),o&&(w[s]|=128>>>x%8),x+=1},d},W=function(w){const x=k.MODE_NUMBER,d=w,o={};o.getMode=function(){return x},o.getLength=function(e){return d.length},o.write=function(e){const t=d;let u=0;for(;u+2<t.length;)e.put(s(t.substring(u,u+3)),10),u+=3;u<t.length&&(t.length-u==1?e.put(s(t.substring(u,u+1)),4):t.length-u==2&&e.put(s(t.substring(u,u+2)),7))};const s=function(e){let t=0;for(let u=0;u<e.length;u+=1)t=t*10+l(e.charAt(u));return t},l=function(e){if("0"<=e&&e<="9")return e.charCodeAt(0)-48;throw"illegal char :"+e};return o},V=function(w){const x=k.MODE_ALPHA_NUM,d=w,o={};o.getMode=function(){return x},o.getLength=function(l){return d.length},o.write=function(l){const e=d;let t=0;for(;t+1<e.length;)l.put(s(e.charAt(t))*45+s(e.charAt(t+1)),11),t+=2;t<e.length&&l.put(s(e.charAt(t)),6)};const s=function(l){if("0"<=l&&l<="9")return l.charCodeAt(0)-48;if("A"<=l&&l<="Z")return l.charCodeAt(0)-65+10;switch(l){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+l}};return o},q=function(w){const x=k.MODE_8BIT_BYTE,d=w,o=v.stringToBytes(w),s={};return s.getMode=function(){return x},s.getLength=function(l){return o.length},s.write=function(l){for(let e=0;e<o.length;e+=1)l.put(o[e],8)},s},z=function(w){const x=k.MODE_KANJI,d=w,o=v.stringToBytes;(function(e,t){const u=o(e);if(u.length!=2||(u[0]<<8|u[1])!=t)throw"sjis not supported."})("\u53CB",38726);const s=o(w),l={};return l.getMode=function(){return x},l.getLength=function(e){return~~(s.length/2)},l.write=function(e){const t=s;let u=0;for(;u+1<t.length;){let p=(255&t[u])<<8|255&t[u+1];if(33088<=p&&p<=40956)p-=33088;else if(57408<=p&&p<=60351)p-=49472;else throw"illegal char at "+(u+1)+"/"+p;p=(p>>>8&255)*192+(p&255),e.put(p,13),u+=2}if(u<t.length)throw"illegal char at "+(u+1)},l},J=function(){const w=[],x={};return x.writeByte=function(d){w.push(d&255)},x.writeShort=function(d){x.writeByte(d),x.writeByte(d>>>8)},x.writeBytes=function(d,o,s){o=o||0,s=s||d.length;for(let l=0;l<s;l+=1)x.writeByte(d[l+o])},x.writeString=function(d){for(let o=0;o<d.length;o+=1)x.writeByte(d.charCodeAt(o))},x.toByteArray=function(){return w},x.toString=function(){let d="";d+="[";for(let o=0;o<w.length;o+=1)o>0&&(d+=","),d+=w[o];return d+="]",d},x},tt=function(){let w=0,x=0,d=0,o="";const s={},l=function(t){o+=String.fromCharCode(e(t&63))},e=function(t){if(t<0)throw"n:"+t;if(t<26)return 65+t;if(t<52)return 97+(t-26);if(t<62)return 48+(t-52);if(t==62)return 43;if(t==63)return 47;throw"n:"+t};return s.writeByte=function(t){for(w=w<<8|t&255,x+=8,d+=1;x>=6;)l(w>>>x-6),x-=6},s.flush=function(){if(x>0&&(l(w<<6-x),w=0,x=0),d%3!=0){const t=3-d%3;for(let u=0;u<t;u+=1)o+="="}},s.toString=function(){return o},s},et=function(w){const x=w;let d=0,o=0,s=0;const l={};l.read=function(){for(;s<8;){if(d>=x.length){if(s==0)return-1;throw"unexpected end of file./"+s}const u=x.charAt(d);if(d+=1,u=="=")return s=0,-1;if(u.match(/^\s$/))continue;o=o<<6|e(u.charCodeAt(0)),s+=6}const t=o>>>s-8&255;return s-=8,t};const e=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(t==43)return 62;if(t==47)return 63;throw"c:"+t};return l},nt=function(w,x){const d=w,o=x,s=new Array(w*x),l={};l.setPixel=function(p,y,h){s[y*d+p]=h},l.write=function(p){p.writeString("GIF87a"),p.writeShort(d),p.writeShort(o),p.writeByte(128),p.writeByte(0),p.writeByte(0),p.writeByte(0),p.writeByte(0),p.writeByte(0),p.writeByte(255),p.writeByte(255),p.writeByte(255),p.writeString(","),p.writeShort(0),p.writeShort(0),p.writeShort(d),p.writeShort(o),p.writeByte(0);const y=2,h=t(y);p.writeByte(y);let a=0;for(;h.length-a>255;)p.writeByte(255),p.writeBytes(h,a,255),a+=255;p.writeByte(h.length-a),p.writeBytes(h,a,h.length-a),p.writeByte(0),p.writeString(";")};const e=function(p){const y=p;let h=0,a=0;const _={};return _.write=function(P,D){if(P>>>D)throw"length over";for(;h+D>=8;)y.writeByte(255&(P<<h|a)),D-=8-h,P>>>=8-h,a=0,h=0;a=P<<h|a,h=h+D},_.flush=function(){h>0&&y.writeByte(a)},_},t=function(p){const y=1<<p,h=(1<<p)+1;let a=p+1;const _=u();for(let m=0;m<y;m+=1)_.add(String.fromCharCode(m));_.add(String.fromCharCode(y)),_.add(String.fromCharCode(h));const P=J(),D=e(P);D.write(y,a);let E=0,I=String.fromCharCode(s[E]);for(E+=1;E<s.length;){const m=String.fromCharCode(s[E]);E+=1,_.contains(I+m)?I=I+m:(D.write(_.indexOf(I),a),_.size()<4095&&(_.size()==1<<a&&(a+=1),_.add(I+m)),I=m)}return D.write(_.indexOf(I),a),D.write(h,a),D.flush(),P.toByteArray()},u=function(){const p={};let y=0;const h={};return h.add=function(a){if(h.contains(a))throw"dup key:"+a;p[a]=y,y+=1},h.size=function(){return y},h.indexOf=function(a){return p[a]},h.contains=function(a){return typeof p[a]<"u"},h};return l},rt=function(w,x,d){const o=nt(w,x);for(let t=0;t<x;t+=1)for(let u=0;u<w;u+=1)o.setPixel(u,t,d(u,t));const s=J();o.write(s);const l=tt(),e=s.toByteArray();for(let t=0;t<e.length;t+=1)l.writeByte(e[t]);return l.flush(),"data:image/gif;base64,"+l};var it=v;const st=v.stringToBytes;export{it as default,v as qrcode,st as stringToBytes};
 </script>
+<script src="config.js"></script>
 <script type="module">
 /* =====================================================================
- * EDHデッキ管理
+ * MTGデッキ管理
  * 構成（上から順に依存）：
  *   1. config     定数・既定値
  *   2. util       汎用関数
@@ -1857,14 +1869,7 @@ const v=function(w,x){let s=w;const l=j[x];let e=null,t=0,u=null;const p=[],y={}
  * null のままなら、この端末だけで動きます（今までと同じ）。
  * ログインは使いません。アドレスの「#k=」以降の長い文字列（鍵）を知っている端末だけが、同じデータを読み書きします。
  * 例：const FIREBASE_CONFIG = { apiKey:"...", authDomain:"...", projectId:"...", storageBucket:"...", messagingSenderId:"...", appId:"..." }; */
-const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyCSQ2wYKBkCWNRU0xRlECUWI20ypMkKGtc",
-  authDomain: "mtg-deck-build.firebaseapp.com",
-  projectId: "mtg-deck-build",
-  storageBucket: "mtg-deck-build.firebasestorage.app",
-  messagingSenderId: "315069233233",
-  appId: "1:315069233233:web:477d249a46725835286070"
-};
+const FIREBASE_CONFIG = window.EDH_FIREBASE_CONFIG || null;
 const FIREBASE_SDK = '13.5.0';
 const API = 'https://api.scryfall.com';
 const REQ_INTERVAL = 600;
@@ -1899,7 +1904,7 @@ const SHOP_LINKS = [
   ['カードラッシュ','https://www.cardrush-mtg.jp/product-list?keyword='],
 ];
 const WIKI = 'http://mtgwiki.com/wiki/';
-const MEMO_KINDS = [['buy','購入したい'],['want','交換で欲しい'],['give','交換に出したい'],['other','その他']];
+const MEMO_KINDS = [['buy','購入したい'],['other','その他']];
 
 /* ---------- 2. util ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -2846,11 +2851,12 @@ function colorRank(c) {
 }
 const BASIC_ORDER = ['plains','island','swamp','mountain','forest','wastes'];
 const basicRank = c => { const n = (c?.en || '').toLowerCase().replace(/^snow-covered /, ''); const i = BASIC_ORDER.indexOf(n); return i < 0 ? 9 : i; };
-const byName = (a, b) => entry.name(a).localeCompare(entry.name(b), 'ja');
+const byName = (a, b) => (store.card(a)?.yomi||entry.name(a)).localeCompare(store.card(b)?.yomi||entry.name(b),'ja');
 const byCmc = (a, b) => (store.card(a)?.cmc ?? 99) - (store.card(b)?.cmc ?? 99);
 const byColor = (a, b) => colorRank(store.card(a)) - colorRank(store.card(b));
 const SORTS = {
-  color: { label:'色 → マナ総量', cmp:(a, b) => byColor(a, b) || byCmc(a, b) || byName(a, b) },
+  color:{label:'色 → マナ総量',cmp:(a,b)=>byColor(a,b)||byCmc(a,b)||byName(a,b)},
+  cmc:{label:'マナ総量 → 色',cmp:(a,b)=>byCmc(a,b)||byColor(a,b)||byName(a,b)},
 };
 /** 土地は基本土地を先に（白青黒赤緑の順） */
 const landFirst = (a, b) => { const ca = store.card(a), cb = store.card(b); return (ca?.basic ? 0 : 1) - (cb?.basic ? 0 : 1) || (ca?.basic && cb?.basic ? basicRank(ca) - basicRank(cb) : 0); };
@@ -2902,7 +2908,7 @@ function deckArt(d) {
 
 function renderSide() {
   const s = store.s, folded = !!s.sideHidden;
-  const thL = { auto:'自動', light:'ライト', dark:'ダーク' }[lsGet(LS.theme, 'auto')];
+  const thL = (lsGet(LS.theme,'light')==='dark'?'ダーク':'ライト');
   $('#app').classList.toggle('side-hidden', folded);
   const decks = s.decks.map(d => {
     const n = d.cards.reduce((t, e) => t + e.n, 0);
@@ -2912,8 +2918,8 @@ function renderSide() {
       return `<button class="rail-deck ${d.id === s.curId ? 'on' : ''} ${art ? 'art' : ''}" data-action="deck-select" data-id="${d.id}" data-tip="${esc(d.name)}（${n}/100）" aria-label="${esc(d.name)}">${art ? `<img src="${esc(art)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<span>${esc([...d.name.trim()][0] || '?')}</span></button>`;
     }
     return `<button class="deck-item ${d.id === s.curId ? 'on' : ''}" data-action="deck-select" data-id="${d.id}">
-      <div class="t">${esc(d.name)}</div>
-      <div class="s">${ci.length ? ui.ciPips(ci) : ''}<span>${n}/100</span></div></button>`;
+      ${deckArt(d)?`<img class="dart" src="${esc(deckArt(d))}" alt="">`:''}<div class="t">${esc(d.name)}</div>
+      <div class="s">${ci.length ? ui.ciPips(ci) : ''}<span>合計${n}枚</span></div></button>`;
   }).join('');
   const status = s.meta.fetchedAt ? `カード ${s.cards.length.toLocaleString()}件・${fmtDate(s.meta.fetchedAt)}取得` : 'カードデータ未取得';
   $('#side').innerHTML = folded ? `
@@ -2925,7 +2931,7 @@ function renderSide() {
       <button class="rail-btn" data-action="open-backup" title="バックアップ" aria-label="バックアップ">${icon('backup')}</button>
       <button class="rail-btn" id="btnTheme" data-action="theme" title="表示：${thL}" aria-label="表示の切り替え">${icon('theme')}</button>
     </div>` : `
-    <div class="side-top"><div class="brand">EDHデッキ管理</div><button class="rail-btn" data-action="side-toggle" title="デッキ一覧をたたむ" aria-label="デッキ一覧をたたむ">${icon('menu')}</button></div>
+    <div class="side-top"><div class="brand">MTGデッキ管理</div><button class="rail-btn" data-action="side-toggle" title="デッキ一覧をたたむ" aria-label="デッキ一覧をたたむ">${icon('menu')}</button></div>
     <h4>デッキ</h4>
     <div class="decks" id="deckNav">${decks}</div>
     <button data-action="deck-new">＋ 新しいデッキ</button>
@@ -2975,7 +2981,7 @@ function renderMain() {
           ${cmds.length < 2 ? `<button class="sm" data-action="cmd-set">${cmds.length ? '＋2人目（パートナー等）' : '統率者を設定'}</button>` : ''}
         </div>
         <div class="badges">
-          <span class="badge ${n === 100 ? 'ok' : 'bad'}"><b>${n}</b>/ 100枚</span>
+          <span class="badge ${n === 100 ? 'ok' : 'bad'}">合計<b>${n}</b>枚</span>
           <button class="badge ${problems ? 'bad' : 'ok'}" data-action="checks-toggle" aria-expanded="${s.showChecks}"><b>${problems || '✓'}</b>${problems ? '件の問題' : '問題なし'}　${s.showChecks ? '▲ 閉じる' : '▼ チェック'}</button>
         </div>
         ${s.showChecks ? `<ul class="checks h-checks">${checks.map(([k, m]) => `<li class="${k}"><span class="ic">${k === 'ok' ? '✓' : k === 'warn' ? '!' : '✕'}</span><span>${esc(m)}</span></li>`).join('')}</ul>` : ''}
@@ -3006,13 +3012,13 @@ function viewList(d) {
   const s = store.s;
   let cards = d.cards.filter(e => !e.cmd);
   if (s.filter) { const [k, v] = s.filter; cards = cards.filter(e => FILTERS[k](store.card(e), v, e)); }
-  const drag = !s.filter;
+  const drag = !s.filter; s.showOwned = false;
   let body = '';
   const cmds = d.cards.filter(e => e.cmd && (!s.filter || FILTERS[s.filter[0]](store.card(e), s.filter[1], e)));
   if (cmds.length) body += `<div class="grp" data-grp="統率者" style="--tc:var(--text)"><div class="group-h"><span class="gname"><i></i>統率者</span><span>${cmds.length}</span></div>${cmds.map(e => rowHtml(e, 'main', false)).join('')}</div>`;
   let landHtml = '';
   for (const [g, list] of groupEntries(cards)) {
-    const h = `<div class="grp" data-grp="${g}" style="--tc:${TYPE_COLOR[g] || 'var(--cC)'}"><div class="group-h"><span class="gname"><i></i>${g}</span><span>${list.reduce((t, e) => t + e.n, 0)}</span></div>${list.map(e => rowHtml(e, 'main', drag)).join('')}</div>`;
+    const h = `<div class="grp" data-grp="${g}" style="--tc:${TYPE_COLOR[g] || 'var(--cC)'}"><div class="group-h"><span class="gname"><i></i>${g}</span><span>${list.reduce((t, e) => t + e.n, 0)}</span>${g==='土地'?'':`<span class="gsort">${sortBtns(d,g)}</span>`}</div>${list.map(e => rowHtml(e, 'main', drag)).join('')}</div>`;
     if (g === '土地') landHtml = h; else body += h;
   }
   const count = cards.reduce((t, e) => t + e.n, 0) + cmds.length;
@@ -3022,7 +3028,6 @@ function viewList(d) {
     <span class="spacer"></span>
     ${sortBtns(d, 'main')}
     ${s.showOwned && unowned ? `<button class="sm" data-action="unowned-to-memo">未所持${unowned}種類を購入メモへ</button>` : ''}
-    <label class="row small muted" style="gap:6px"><input type="checkbox" data-action="owned-view" ${s.showOwned ? 'checked' : ''}> 所持状況</label>
     <label class="row small muted" style="gap:6px"><input type="checkbox" data-action="btn-rc" ${s.btnRC ? 'checked' : ''}> 役割タグ・画像修正</label>
     <label class="row small muted" style="gap:6px"><input type="checkbox" data-action="btn-shop" ${s.btnShop ? 'checked' : ''}> 価格確認</label>
     <label class="row small muted" style="gap:6px"><input type="checkbox" data-action="btn-edit" ${s.btnEdit ? 'checked' : ''}> デッキ編集関連</label>
@@ -3041,7 +3046,7 @@ function viewList(d) {
 /** ソートの取り消し：ソート後にデッキが変わっていなければ「元に戻す」を出す */
 let sortUndo = null;
 /** ソートボタン（scope：main＝土地以外と検討中、land＝土地） */
-const sortBtns = (d, scope) => `<button class="sm" data-action="sort-apply" data-scope="${scope}">ソート</button>${sortUndo && sortUndo.deckId === d.id && sortUndo.scope === scope && sortUndo.sig === deckSig(d) ? `<button class="sm" data-action="sort-undo">元に戻す</button>` : ''}`;
+const sortBtns = (d, scope) => `${Object.entries(SORTS).map(([m,x])=>`<button class="sm" data-action="sort-apply" data-scope="${scope}" data-mode="${m}">${x.label}</button>`).join('')}${sortUndo && sortUndo.deckId === d.id && sortUndo.scope === scope && sortUndo.sig === deckSig(d) ? `<button class="sm" data-action="sort-undo">元に戻す</button>` : ''}`;
 const ordKey = (e, d) => `${d.cards.includes(e) ? 'm' : 'b'}:${e.id}`;
 const deckSig = d => JSON.stringify([d.cards.map(e => [e.id, e.n, e.cmd ? 1 : 0, e.ord ?? null]), maybeOf(d).map(e => [e.id, e.ord ?? null])]);
 /** アイコンボタン（名前は吹き出しと読み上げで伝える） */
@@ -3061,12 +3066,12 @@ function tokenPanel(d) {
   }
   if (!d.cards.length) return '';
   const list = [...m.values()].sort((a, b) => a.name.localeCompare(b.name));
-  return `<section class="panel list" style="margin-top:14px"><div class="zone-h"><b>トークン</b><span class="muted small">${list.length}種類（カードを追加すると自動で一覧に入ります）</span><span class="spacer"></span><button class="sm" data-action="token-refresh" ${tokBusy ? 'disabled' : ''}>${tokBusy ? '確認中…' : '更新'}</button></div>
+  return `<section class="panel list" style="margin-top:14px"><div class="zone-h"><b>トークン</b><span class="muted small">合計${list.length}枚</span><span class="spacer"></span><button class="sm" data-action="tok-hide">${lsGet('edh.hideTok',false)?'表示':'非表示'}</button><button class="sm" data-action="token-refresh" ${tokBusy ? 'disabled' : ''}>${tokBusy ? '確認中…' : '更新'}</button></div>
     ${list.length ? '' : '<div class="muted small" style="padding:10px 4px">トークンを出すカードはまだありません。</div>'}
-    <div class="list1">${list.map(t => `<div class="crow2 tok" data-tid="${esc(t.id)}">
+    <div class="list1" ${lsGet('edh.hideTok',false)?'hidden':''}>${list.map(t => `<div class="crow2 tok" data-tid="${esc(t.id)}">
       <div class="nm"><b>${esc(tokenJa(t.name))}</b>${tokenJa(t.name) !== t.name ? `<span class="en">${esc(t.name)}</span>` : ''}</div>
       <div class="kws"><span class="muted small">${esc(typeLineJa(t.tl))}</span></div>
-      <div class="rls" data-tip="${esc(t.from.join('、'))}"><span class="muted small">出すカード：${esc(t.from.join('、'))}</span></div>
+      <div class="rls srcs"><span class="muted small">出すカード：${t.from.map(n=>{const e=d.cards.find(e=>[entry.name(e),store.card(e)?.ja,store.card(e)?.en].includes(n));return e?`<button class="src" data-action="src-img" data-preview data-pid="${esc(e.id)}">${esc(n)}</button>`:esc(n)}).join('、')}</span></div>
       <div class="pt"></div><div class="cv"></div><div class="rt"></div>
       <div class="acts">${ib('token-img', 'image', 'トークンの画像')}</div></div>`).join('')}</div></section>`;
 }
@@ -3090,7 +3095,7 @@ function rowHtml(e, zone = 'main', drag = false) {
   const own = isOwned(e), showOwn = store.s.showOwned && !c?.basic;
   const kws = visibleKw(c?.kw || []);
   return `<div class="crow2 ${drag ? 'drag' : ''}" data-id="${esc(e.id)}" data-zone="${zone}" ${drag ? 'draggable="true"' : ''}>
-    <div class="nm"><a href="${wikiUrl(ja, en)}" target="_blank" rel="noopener" data-preview draggable="false">${esc(ja || en)}</a>${ja ? `<span class="en">${esc(en)}</span>` : ''}</div>
+    <div class="nm"><button class="star s${e.rate||0}" data-action="rate" aria-label="評価">${e.rate?'★'.repeat(e.rate):'☆'}</button><a href="${wikiUrl(ja, en)}" target="_blank" rel="noopener" data-preview draggable="false">${esc(ja || en)}</a>${ja ? `<span class="en">${esc(en)}</span>` : ''}</div>
     <div class="kws" ${kws.length ? `data-tip="${esc(kws.map(kwLabel).join('、'))}"` : ''}>${kws.map(k => `<button class="kw" data-action="filter-kw" data-k="${esc(k)}" draggable="false">${esc(kwLabel(k))}</button>`).join('')}</div>
     <div class="rls" ${roles.length ? `data-tip="${esc(roles.map(roleLabel).join('、'))}"` : ''}>${roles.map(r => `<button class="rl ${e.roles ? 'edited' : ''}" data-action="filter-role" data-k="${r}" draggable="false">${esc(roleLabel(r))}</button>`).join('')}</div>
     <div class="pt">${cardModel.isCreature(c) && c.p != null ? `${esc(c.p)}/${esc(c.t)}` : ''}</div>
@@ -3142,10 +3147,12 @@ function tribePanel(A) {
   if (!all.length) return chart.box('クリーチャーの種族', '<div class="muted small">データなし</div>');
   const top = all.slice(0, 15), rest = all.length - top.length;
   const untr = all.filter(([k]) => !HAS_JA.test(tribeLabel(k))).map(([k]) => k);
-  return chart.hbar('クリーチャーの種族', top.map(([k, v]) => ({ k, l:tribeLabel(k), v })), A.creatures, 'tribe')
+  return chart.hbar('クリーチャーの種族', top.map(([k, v]) => ({ k, l:hk(tribeLabel(k)), v })), A.creatures, 'tribe')
     .replace(/<\/div>$/, untr.length ? `<div class="small" style="margin-top:8px">日本語名がない種族：${untr.map(t => `<button class="sm ghost" data-action="tribe-name" data-t="${esc(t)}">${esc(t)} ✎</button>`).join(' ')}</div></div>` : '</div>')
     .replace(/<\/div>$/, `<div class="muted small" style="margin-top:6px">％はクリーチャー${A.creatures}枚に対する割合。2つ以上の種族を持つカードはそれぞれに数えます${rest ? `。ほか${rest}種族` : ''}。</div></div>`);
 }
+const HK = {}; for (let i=0xff66;i<0xff9e;i++) for (const m of ['','ﾞ','ﾟ']) { const h=String.fromCharCode(i)+m, f=h.normalize('NFKC'); if (f.length===1) HK[f]=h; }
+const hk = t => t.length > 6 ? [...t].map(c => HK[c] || c).join('') : t;
 function viewAnalysis(d) {
   const s = store.s, list = deckEntries(d, s.withMaybe), ci = cmdCi(d), A = analyze({ cards:list, ci });
   const tiles = [
@@ -3160,25 +3167,25 @@ function viewAnalysis(d) {
   const vMax = Math.max(1, ...gList.filter(([k]) => !T[k]).map(x => x[2]));   // 目安なしの行は、その中の最大を基準に
   const gRows = gList.map(([k, l, v, f]) => {
     const t = T[k] || 0, max = t ? Math.max(v, t, 1) * 1.15 : vMax * 1.15;
-    const st = !t ? '<span class="muted">目安なし</span>' : v >= t ? '<span class="ok">✓ 目安以上</span>' : `<span class="warn">あと${t - v}枚</span>`;
+    const st = !t ? '<span class="muted">目安なし</span>' : v >= t ? '<span class="ok">目安以上</span>' : `<span class="warn">あと${t - v}枚</span>`;
     return `<div class="grow" draggable="true" data-key="${k}" data-filter="${f}" data-tip="${esc(`${l}：${v}枚${t ? `（目安 ${t}枚）` : ''}`)}">
-      <span>${esc(l)}</span>
+      <span>${esc(hk(l))}</span>
       <div class="gbar"><i style="width:${v / max * 100}%"></i>${t ? `<b style="left:${t / max * 100}%"></b>` : ''}</div>
-      <span style="text-align:right">${v}${t ? ` / ${t}` : ''}　${st}</span></div>`;
+      <span class="gn">${v}${t ? ` / ${t}` : ''}</span><span>${st}</span></div>`;
   }).join('');
   const guide = `<div class="panel chart"><h3>役割と土地<button class="sm ghost" data-action="targets-edit">目安を変更</button></h3>${gRows}
     <div class="muted small" style="margin-top:6px">縦線が目安です。行をクリックすると該当カードに絞り込みます。行はドラッグで並べ替えられます。</div></div>`;
   // マナ基盤
   const mb = manaBase(list, ci), pct = v => `${Math.round(v * 100)}%`;
   const manaPanel = `<div class="panel chart" style="grid-column:1/-1"><h3>マナ基盤<span>土地 ${mb.lands}枚</span></h3>
-    ${mb.rows.length ? `<table class="ptable"><thead><tr><th>色</th><th>シンボル</th><th>土地</th><th>全マナ源</th><th>その色のカード</th><th></th></tr></thead><tbody>
-      ${mb.rows.map(r => `<tr><td>${ui.pips(`{${r.k}}`, true)} ${COLORS.find(c => c[0] === r.k)[1]}</td><td>${r.sym}（${pct(r.symPct)}）</td><td>${r.land}（${pct(r.landPct)}）</td><td>${r.src}</td><td>${r.cards}</td><td class="${r.st[0]}">${r.st[1]}</td></tr>`).join('')}
-    </tbody></table><div class="muted small" style="margin-top:6px">土地の割合が、シンボルの割合の8割未満なら「不足気味」と表示します。${ci ? '土地・マナ源は統率者の色のマナだけを数えます。' : ''}</div>` : '<div class="muted small">データなし</div>'}</div>`;
+    ${mb.rows.length ? `<table class="ptable"><thead><tr><th>色</th><th>シンボル</th><th>土地</th><th>マナ2以下のシンボル</th></tr></thead><tbody>
+      ${mb.rows.map(r => `<tr><td>${ui.pips(`{${r.k}}`, true)} ${COLORS.find(c => c[0] === r.k)[1]}</td><td>${r.sym}（${pct(r.symPct)}）</td><td>${r.land}（${pct(r.landPct)}）</td><td>${list.reduce((t,e)=>{const c=store.card(e);return c&&!cardModel.isLand(c)&&c.cmc<=2?t+e.n*(c.mc.match(/\{[^}]+\}/g)||[]).filter(x=>x.includes(r.k)).length:t},0)}</td></tr>`).join('')}
+    </tbody></table><div class="muted small" style="margin-top:6px">${ci ? '土地は統率者の色のマナだけを数えます。' : ''}</div>` : '<div class="muted small">データなし</div>'}</div>`;
   const bar = maybeOf(d).length ? `<div class="listbar" style="padding:0 0 10px"><label class="row small muted" style="gap:6px"><input type="checkbox" data-action="with-maybe" ${s.withMaybe ? 'checked' : ''}> 検討中（${maybeOf(d).length}枚）も含めて見る</label></div>` : '';
   return `${bar}<div class="tiles">${tiles.map(([l, v]) => `<div class="tile"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('')}</div>
   <div class="charts">
     ${manaPanel}${guide}${tribePanel(A)}
-    ${chart.donut('種類の割合', LIST_ORDER.filter(t => t !== '不明').map(t => ({ k:t, l:t, v:A.types[t] || 0, c:TYPE_COLOR[t] || 'var(--cC)' })), 'type')}
+    ${chart.donut('種類の割合', LIST_ORDER.filter(t => t !== '不明').map(t => ({ k:t, l:hk(t), v:A.types[t] || 0, c:TYPE_COLOR[t] || 'var(--cC)' })), 'type')}
     ${chart.donut('マナシンボルの色', COLORS.map(([k, l]) => ({ k, l, v:A.sym[k] || 0, c:MANA_COLOR[k] })), 'sym', SYM_NOTE)}
     ${chart.donut('マナを出せるカードの色', COLORS.map(([k, l]) => ({ k, l, v:A.prod[k] || 0, c:MANA_COLOR[k] })), 'prod')}
     ${chart.vbar('マナ総量の分布（土地除く）', curveL, [{ data:A.curve, c:'var(--s1)' }], 'cmc', 'クリックで絞り込み')}
@@ -3263,6 +3270,7 @@ function viewMemo(d) {
   if (s.memoScope === 'deck') items = items.filter(m => m.deckId === d.id);
   const doneN = items.filter(m => m.done).length;
   if (s.memoHideDone) items = items.filter(m => !m.done);
+  items = items.map(m => MEMO_KINDS.some(k => k[0] === m.kind) ? m : { ...m, kind:'other' });
   const kindOpts = sel => MEMO_KINDS.map(([k, l]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${l}</option>`).join('');
   const deckName = id => s.decks.find(x => x.id === id)?.name;
   const item = m => {
@@ -3364,6 +3372,9 @@ const rowEntry = el => { const r = el.closest('[data-id]'); if (!r) return null;
 const touch = s => { const d = s.decks.find(x => x.id === s.curId); delete d.auto; };
 
 const actions = {
+  rate: el => { const e = rowEntry(el); store.update(s => { e.rate = ((e.rate||0)+1)%4; touch(s); }); },
+  'tok-hide': () => { lsSet('edh.hideTok', !lsGet('edh.hideTok', false)); store.update(()=>{}, { persist:false }); },
+  'src-img': el => openImage(store.deck.cards.find(e => e.id === el.dataset.pid)),
   'deck-select': el => store.update(s => { s.curId = el.dataset.id; s.filter = null; }),
   'deck-new': async () => {
     const name = await ui.ask({ title:'新しいデッキ', input:'新しいデッキ', ok:'作成' }); if (name == null) return;
@@ -3422,14 +3433,14 @@ const actions = {
     ui.toast(`購入メモに${list.length}枚追加しました`, { label:'元に戻す', run:() => store.update(st => { ids.forEach(id => delete st.memos[id]); }) });
   },
   'sort-apply': el => {
-    const d = store.deck, mode = 'color', scope = el.dataset.scope || 'main', before = new Map([...d.cards, ...maybeOf(d)].map(e => [e, e.ord]));
+    const d = store.deck, mode = el.dataset.mode || 'color', scope = el.dataset.scope || 'main', before = new Map([...d.cards, ...maybeOf(d)].map(e => [e, e.ord]));
     store.update(s => {
-      for (const [g, list] of groupEntries(d.cards.filter(e => !e.cmd))) if ((g === '土地') === (scope === 'land')) list.sort(autoCmp(mode, g)).forEach((e, i) => { e.ord = i; });
+      for (const [g, list] of groupEntries(d.cards.filter(e => !e.cmd))) if (scope === g || (scope === 'land' && g === '土地') || (scope === 'main' && g !== '土地')) list.sort(autoCmp(mode, g)).forEach((e, i) => { e.ord = i; });
       if (scope === 'main') [...maybeOf(d)].sort(autoCmp(mode, '')).forEach((e, i) => { e.ord = i; });
       touch(s);
     });
     sortUndo = { deckId:d.id, scope, before:[...before].map(([e, o]) => [ordKey(e, d), o]), sig:deckSig(d) };
-    ui.toast(scope === 'land' ? '土地を、基本土地 → 出せる色の順に並べ替えました' : '色 → マナ総量の順に並べ替えました');
+    ui.toast(scope === 'land' ? '土地を、基本土地 → 出せる色の順に並べ替えました' : `${SORTS[mode].label}の順に並べ替えました`);
   },
   'sort-undo': () => {
     const d = store.deck; if (!sortUndo || sortUndo.deckId !== d.id) return;
@@ -3602,8 +3613,7 @@ const actions = {
     openShare(); ui.toast('新しいアドレスに移しました');
   },
   theme: () => {
-    const order = ['auto','light','dark'], t = lsGet(LS.theme, 'auto');
-    lsSet(LS.theme, order[(order.indexOf(t) + 1) % 3]); applyTheme(); renderSide();
+    lsSet(LS.theme, lsGet(LS.theme,'light')==='dark'?'light':'dark'); applyTheme(); renderSide();
   },
 };
 
@@ -3843,8 +3853,7 @@ function addMemo({ kind, card, text, forDeck }) {
 }
 
 function applyTheme() {
-  const t = lsGet(LS.theme, 'auto');
-  if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = t;
+  document.documentElement.dataset.theme = lsGet(LS.theme,'light')==='dark'?'dark':'light';
 }
 
 /* ---------- 10. boot ---------- */
@@ -3963,12 +3972,25 @@ function bindEvents() {
   });
   document.addEventListener('dragend', () => { dragG?.classList.remove('dragging'); dragG = null; });
   // ツールチップと画像プレビュー
+  document.addEventListener('click', ev => {
+    const r = ev.target.closest?.('.list1 .crow2[data-id]');
+    if (innerWidth > 760 || !r || ev.target.closest('.acts,.qty2,.star')) return;
+    ev.preventDefault(); ev.stopPropagation(); openImage(rowEntry(r));
+  }, true);
+  document.body.insertAdjacentHTML('beforeend', '<div id="jump"><button data-j="-1" aria-label="前の枠">▲</button><button data-j="1" aria-label="次の枠">▼</button></div>');
+  $('#jump').onclick = ev => {
+    const dir = +ev.target.dataset.j; if (!dir) return;
+    const off = ($('#stick')?.offsetHeight || 0) + 8, tops = $$('#main .grp, #main .zone-h').map(x => x.getBoundingClientRect().top - off);
+    const y = dir > 0 ? tops.filter(t => t > 4).sort((a,b) => a-b)[0] : tops.filter(t => t < -4).sort((a,b) => b-a)[0];
+    if (y != null) scrollBy({ top:y, behavior:'smooth' });
+  };
   const tip = $('#tip'), pv = $('#preview');
   document.addEventListener('mousemove', ev => {
     const t = ev.target.closest?.('[data-tip]');
     if (t) { tip.textContent = t.dataset.tip; tip.style.display = 'block'; tip.style.left = Math.min(ev.clientX + 12, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = ev.clientY + 12 + 'px'; } else tip.style.display = 'none';
     const a = ev.target.closest?.('[data-preview]'), c = a && (a.dataset.pid ? store.s.byId.get(a.dataset.pid) : rowEntry(a) && store.card(rowEntry(a)));
     const src = (a && !a.dataset.pid && rowEntry(a)?.img?.[0]) || c?.img?.[0];
+    if (a && c && !src && !c.asked) { c.asked = true; scryfall.get(`${API}/cards/named?exact=${encodeURIComponent(c.en.split(' // ')[0])}`).then(x => { c.img = cardModel.imgUrls(x); db.put('cards', c); }).catch(() => {}); }
     if (src) {
       if (pv.getAttribute('src') !== src) pv.src = src;
       pv.style.display = 'block';
