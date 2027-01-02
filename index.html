@@ -428,6 +428,13 @@ button.badge:hover{filter:brightness(.97)}
 @media (max-width:760px){body:has(.list1 .grp) #jump{display:flex}.grow{grid-template-columns:86px minmax(0,1fr) 44px 56px}
 .chart .ptable th,.chart .ptable td{white-space:normal;padding:6px 3px;font-size:11px}}
 @media (hover:none){.preview,.tip{display:none!important}}
+.stars{display:inline-flex;margin-right:5px;vertical-align:middle}.st{border:0;background:none;padding:0;font-size:12px;line-height:1;color:var(--border)}.st.on{color:#e0a800}.st:hover:enabled{background:none}
+button:disabled{opacity:.4;cursor:default}
+.group-h{justify-content:flex-start;align-items:center;gap:10px}
+.list1 .grp>.group-h,.panel.list>.zone-h{position:sticky;top:var(--sh,0px);z-index:5;background:var(--surface);margin:0;padding:8px 4px}
+.title-in{font:inherit;color:inherit;width:100%;background:var(--bg);border:1px solid var(--accent);border-radius:8px;padding:0 6px}
+.crow2.tok{cursor:pointer}td[data-filter]:hover{background:var(--accent-soft)}
+@media (min-width:1200px){.list1 .crow2:not(.tok){grid-template-columns:minmax(320px,1.6fr) minmax(0,1fr) minmax(0,1fr) 40px 18px 96px var(--acts-w,auto)}}
 </style>
 </head>
 <body>
@@ -3015,10 +3022,10 @@ function viewList(d) {
   const drag = !s.filter; s.showOwned = false;
   let body = '';
   const cmds = d.cards.filter(e => e.cmd && (!s.filter || FILTERS[s.filter[0]](store.card(e), s.filter[1], e)));
-  if (cmds.length) body += `<div class="grp" data-grp="統率者" style="--tc:var(--text)"><div class="group-h"><span class="gname"><i></i>統率者</span><span>${cmds.length}</span></div>${cmds.map(e => rowHtml(e, 'main', false)).join('')}</div>`;
+  if (cmds.length) body += `<div class="grp" data-grp="統率者" style="--tc:var(--text)"><div class="group-h"><span class="gname"><i></i>統率者</span><span>合計${cmds.length}枚</span></div>${cmds.map(e => rowHtml(e, 'main', false)).join('')}</div>`;
   let landHtml = '';
   for (const [g, list] of groupEntries(cards)) {
-    const h = `<div class="grp" data-grp="${g}" style="--tc:${TYPE_COLOR[g] || 'var(--cC)'}"><div class="group-h"><span class="gname"><i></i>${g}</span><span>${list.reduce((t, e) => t + e.n, 0)}</span>${g==='土地'?'':`<span class="gsort">${sortBtns(d,g)}</span>`}</div>${list.map(e => rowHtml(e, 'main', drag)).join('')}</div>`;
+    const h = `<div class="grp" data-grp="${g}" style="--tc:${TYPE_COLOR[g] || 'var(--cC)'}"><div class="group-h"><span class="gname"><i></i>${g}</span><span>合計${list.reduce((t, e) => t + e.n, 0)}枚</span>${g==='土地'?'':`<span class="gsort">${sortBtns(d,g)}</span>`}</div>${list.map(e => rowHtml(e, 'main', drag)).join('')}</div>`;
     if (g === '土地') landHtml = h; else body += h;
   }
   const count = cards.reduce((t, e) => t + e.n, 0) + cmds.length;
@@ -3026,7 +3033,6 @@ function viewList(d) {
   const bar = `<div class="listbar">
     ${s.filter ? `<span class="fchip">絞り込み：${esc(filterLabel(s.filter))}${s.filter[0] === 'kw' ? `<a href="${kwUrl(s.filter[1])}" target="_blank" rel="noopener" class="small">Wiki↗</a>` : ''}<button data-action="filter-clear" aria-label="解除">✕</button></span><span class="muted small">${count}枚</span>` : ''}
     <span class="spacer"></span>
-    ${sortBtns(d, 'main')}
     ${s.showOwned && unowned ? `<button class="sm" data-action="unowned-to-memo">未所持${unowned}種類を購入メモへ</button>` : ''}
     <label class="row small muted" style="gap:6px"><input type="checkbox" data-action="btn-rc" ${s.btnRC ? 'checked' : ''}> 役割タグ・画像修正</label>
     <label class="row small muted" style="gap:6px"><input type="checkbox" data-action="btn-shop" ${s.btnShop ? 'checked' : ''}> 価格確認</label>
@@ -3039,14 +3045,15 @@ function viewList(d) {
   const empty = !d.cards.length ? `<div class="empty">まだカードがありません。<br>「デッキ編集」または <kbd>/</kbd> キーで追加できます。${s.cards.length ? '' : '<br><br>先に左下の「カードデータ」でカードデータを取得してください。'}</div>` : '';
   const mb = [...maybeOf(d)].sort(listCmp(''));
   const mbHtml = mb.length ? `<section class="panel list" style="margin-top:14px;--acts-w:${nb * 31}px"><div class="zone-h"><b>検討中</b><span class="muted small">${mb.length}枚（100枚には数えません）</span></div><div class="list1"><div class="grp" data-grp="maybe">${mb.map(e => rowHtml(e, 'maybe', true)).join('')}</div></div></section>` : '';
-  const landPanel = landHtml ? `<section class="panel list" style="margin-top:14px;--acts-w:${nb * 31}px"><div class="zone-h"><b>土地</b><span class="spacer"></span>${sortBtns(d, 'land')}</div><div class="list1 nohead">${landHtml}</div></section>` : '';
+  const landPanel = landHtml ? `<section class="panel list" style="margin-top:14px;--acts-w:${nb * 31}px"><div class="zone-h"><b>土地</b><span class="muted small">合計${cards.filter(e => cardModel.primaryType(store.card(e)) === '土地').reduce((t, e) => t + e.n, 0)}枚</span><span class="spacer"></span>${sortBtns(d, 'land')}</div><div class="list1 nohead">${landHtml}</div></section>` : '';
   return `${cloudNote}${needRefetch}<section class="panel list" style="--acts-w:${nb * 31}px">${bar}${empty}<div class="list1">${body}</div></section>${landPanel}${mbHtml}${tokenPanel(d)}`;
 }
 
 /** ソートの取り消し：ソート後にデッキが変わっていなければ「元に戻す」を出す */
 let sortUndo = null;
 /** ソートボタン（scope：main＝土地以外と検討中、land＝土地） */
-const sortBtns = (d, scope) => `${Object.entries(SORTS).map(([m,x])=>`<button class="sm" data-action="sort-apply" data-scope="${scope}" data-mode="${m}">${x.label}</button>`).join('')}${sortUndo && sortUndo.deckId === d.id && sortUndo.scope === scope && sortUndo.sig === deckSig(d) ? `<button class="sm" data-action="sort-undo">元に戻す</button>` : ''}`;
+const sortBtns = (d, scope) => { const can = sortUndo && sortUndo.deckId === d.id && sortUndo.scope === scope && sortUndo.sig === deckSig(d);
+  return `<button class="sm" data-action="sort-undo" ${can ? '' : 'disabled'}>元に戻す</button>` + Object.keys(SORTS).filter(m => !(scope === 'land' && m === 'cmc')).map(m => `<button class="sm" data-action="sort-apply" data-scope="${scope}" data-mode="${m}">ソート: ${m === 'cmc' ? 'マナ' : '色'}</button>`).join(''); };
 const ordKey = (e, d) => `${d.cards.includes(e) ? 'm' : 'b'}:${e.id}`;
 const deckSig = d => JSON.stringify([d.cards.map(e => [e.id, e.n, e.cmd ? 1 : 0, e.ord ?? null]), maybeOf(d).map(e => [e.id, e.ord ?? null])]);
 /** アイコンボタン（名前は吹き出しと読み上げで伝える） */
@@ -3095,7 +3102,7 @@ function rowHtml(e, zone = 'main', drag = false) {
   const own = isOwned(e), showOwn = store.s.showOwned && !c?.basic;
   const kws = visibleKw(c?.kw || []);
   return `<div class="crow2 ${drag ? 'drag' : ''}" data-id="${esc(e.id)}" data-zone="${zone}" ${drag ? 'draggable="true"' : ''}>
-    <div class="nm"><button class="star s${e.rate||0}" data-action="rate" aria-label="評価">${e.rate?'★'.repeat(e.rate):'☆'}</button><a href="${wikiUrl(ja, en)}" target="_blank" rel="noopener" data-preview draggable="false">${esc(ja || en)}</a>${ja ? `<span class="en">${esc(en)}</span>` : ''}</div>
+    <div class="nm"><span class="stars">${[1,2,3].map(v=>`<button class="st ${(e.rate||0)>=v?'on':''}" data-action="rate" data-v="${v}" aria-label="評価${v}">★</button>`).join('')}</span><a href="${wikiUrl(ja, en)}" target="_blank" rel="noopener" data-preview draggable="false">${esc(ja || en)}</a>${ja ? `<span class="en">${esc(en)}</span>` : ''}</div>
     <div class="kws" ${kws.length ? `data-tip="${esc(kws.map(kwLabel).join('、'))}"` : ''}>${kws.map(k => `<button class="kw" data-action="filter-kw" data-k="${esc(k)}" draggable="false">${esc(kwLabel(k))}</button>`).join('')}</div>
     <div class="rls" ${roles.length ? `data-tip="${esc(roles.map(roleLabel).join('、'))}"` : ''}>${roles.map(r => `<button class="rl ${e.roles ? 'edited' : ''}" data-action="filter-role" data-k="${r}" draggable="false">${esc(roleLabel(r))}</button>`).join('')}</div>
     <div class="pt">${cardModel.isCreature(c) && c.p != null ? `${esc(c.p)}/${esc(c.t)}` : ''}</div>
@@ -3179,8 +3186,8 @@ function viewAnalysis(d) {
   const mb = manaBase(list, ci), pct = v => `${Math.round(v * 100)}%`;
   const manaPanel = `<div class="panel chart" style="grid-column:1/-1"><h3>マナ基盤<span>土地 ${mb.lands}枚</span></h3>
     ${mb.rows.length ? `<table class="ptable"><thead><tr><th>色</th><th>シンボル</th><th>土地</th><th>マナ2以下のシンボル</th></tr></thead><tbody>
-      ${mb.rows.map(r => `<tr><td>${ui.pips(`{${r.k}}`, true)} ${COLORS.find(c => c[0] === r.k)[1]}</td><td>${r.sym}（${pct(r.symPct)}）</td><td>${r.land}（${pct(r.landPct)}）</td><td>${list.reduce((t,e)=>{const c=store.card(e);return c&&!cardModel.isLand(c)&&c.cmc<=2?t+e.n*(c.mc.match(/\{[^}]+\}/g)||[]).filter(x=>x.includes(r.k)).length:t},0)}</td></tr>`).join('')}
-    </tbody></table><div class="muted small" style="margin-top:6px">${ci ? '土地は統率者の色のマナだけを数えます。' : ''}</div>` : '<div class="muted small">データなし</div>'}</div>`;
+      ${mb.rows.map(r => `<tr><td data-filter="sym:${r.k}">${ui.pips(`{${r.k}}`, true)} ${COLORS.find(c => c[0] === r.k)[1]}</td><td data-filter="sym:${r.k}">${r.sym}（${pct(r.symPct)}）</td><td data-filter="ids:${r.k}の土地|${list.filter(e=>{const c=store.card(e);return c&&cardModel.isLand(c)&&pmIn(c,ci).includes(r.k)}).map(e=>e.id)}">${r.land}（${pct(r.landPct)}）</td><td data-filter="ids:マナ2以下の${r.k}|${list.filter(e=>{const c=store.card(e);return c&&!cardModel.isLand(c)&&c.cmc<=2&&FILTERS.sym(c,r.k)}).map(e=>e.id)}">${list.reduce((t,e)=>{const c=store.card(e);return c&&!cardModel.isLand(c)&&c.cmc<=2?t+e.n*(c.mc.match(/\{[^}]+\}/g)||[]).filter(x=>x.includes(r.k)).length:t},0)}</td></tr>`).join('')}
+    </tbody></table>` : '<div class="muted small">データなし</div>'}</div>`;
   const bar = maybeOf(d).length ? `<div class="listbar" style="padding:0 0 10px"><label class="row small muted" style="gap:6px"><input type="checkbox" data-action="with-maybe" ${s.withMaybe ? 'checked' : ''}> 検討中（${maybeOf(d).length}枚）も含めて見る</label></div>` : '';
   return `${bar}<div class="tiles">${tiles.map(([l, v]) => `<div class="tile"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('')}</div>
   <div class="charts">
@@ -3372,7 +3379,7 @@ const rowEntry = el => { const r = el.closest('[data-id]'); if (!r) return null;
 const touch = s => { const d = s.decks.find(x => x.id === s.curId); delete d.auto; };
 
 const actions = {
-  rate: el => { const e = rowEntry(el); store.update(s => { e.rate = ((e.rate||0)+1)%4; touch(s); }); },
+  rate: el => { const e = rowEntry(el); store.update(s => { const v = +el.dataset.v; e.rate = e.rate === v ? 0 : v; touch(s); }); },
   'tok-hide': () => { lsSet('edh.hideTok', !lsGet('edh.hideTok', false)); store.update(()=>{}, { persist:false }); },
   'src-img': el => openImage(store.deck.cards.find(e => e.id === el.dataset.pid)),
   'deck-select': el => store.update(s => { s.curId = el.dataset.id; s.filter = null; }),
@@ -3380,7 +3387,14 @@ const actions = {
     const name = await ui.ask({ title:'新しいデッキ', input:'新しいデッキ', ok:'作成' }); if (name == null) return;
     store.update(s => { const d = { id:uid(), name:name || '新しいデッキ', cards:[], created:Date.now() }; s.decks.push(d); s.curId = d.id; s.tab = 'list'; s.filter = null; });
   },
-  'deck-rename': async () => { const n = await ui.ask({ title:'デッキ名を変更', input:store.deck.name, ok:'変更' }); if (n) store.update(() => { store.deck.name = n; delete store.deck.auto; }); },
+  'deck-rename': () => {
+    const h = $('#stick h1'); if (!h || h.querySelector('input')) return;
+    const old = store.deck.name, deck = store.deck, i = document.createElement('input'); let done = false;
+    i.value = old; i.className = 'title-in'; h.textContent = ''; h.append(i); i.focus(); i.select();
+    const end = ok => { if (done) return; done = true; const n = i.value.trim(); if (ok && n && n !== old) store.update(() => { deck.name = n; delete deck.auto; }); else h.textContent = old; };
+    i.onblur = () => end(true);
+    i.onkeydown = e => { if (e.isComposing) return; if (e.key === 'Enter') end(true); if (e.key === 'Escape') end(false); };
+  },
   'deck-dup': () => store.update(s => { const c = structuredClone(store.deck); c.id = uid(); c.name += '（コピー）'; delete c.auto; delete c.updated; s.decks.push(c); s.curId = c.id; }),
   'deck-del': async () => {
     const d = store.deck;
@@ -3391,8 +3405,8 @@ const actions = {
   },
   menu: () => $('#deckMenu').classList.toggle('open'),
   tab: el => store.update(s => { s.tab = el.dataset.tab; }, { persist:false }),
-  'filter-kw': el => store.update(s => { s.filter = ['kw', el.dataset.k]; }, { persist:false }),
-  'filter-role': el => store.update(s => { s.filter = ['role', el.dataset.k]; }, { persist:false }),
+  'filter-kw': el => { store.update(s => { s.filter = ['kw', el.dataset.k]; }, { persist:false }); requestAnimationFrame(() => scrollTo(0, 0)); },
+  'filter-role': el => { store.update(s => { s.filter = ['role', el.dataset.k]; }, { persist:false }); requestAnimationFrame(() => scrollTo(0, 0)); },
   'tribe-name': async el => { const t = el.dataset.t, v = await ui.ask({ title:`「${t}」の日本語名`, message:'入力した名前は、分析とトークン名に使います（ほかの端末にも同期）。空にすると元に戻ります。', input:userTribe(t) || '' }); if (v == null) return; store.update(s => { if (v) s.names[`t:${t}`] = { ja:v }; else delete s.names[`t:${t}`]; }); },
   'prob-k': el => { probState.k = +el.value; store.update(() => {}, { persist:false }); },
   'prob-draw': el => { probState.drawFirst = el.checked; store.update(() => {}, { persist:false }); },
@@ -3440,6 +3454,7 @@ const actions = {
       touch(s);
     });
     sortUndo = { deckId:d.id, scope, before:[...before].map(([e, o]) => [ordKey(e, d), o]), sig:deckSig(d) };
+    store.update(() => {}, { persist:false });   // 「元に戻す」を押せる状態で描き直す
     ui.toast(scope === 'land' ? '土地を、基本土地 → 出せる色の順に並べ替えました' : `${SORTS[mode].label}の順に並べ替えました`);
   },
   'sort-undo': () => {
@@ -3866,7 +3881,8 @@ function bindEvents() {
     // 一覧の行をタップ → 操作ボタンを表示（スマホ用）
 
     const f = ev.target.closest('[data-filter]');
-    if (f) { const [k, ...v] = f.dataset.filter.split(':'); store.update(s => { s.filter = [k, v.join(':')]; s.tab = 'list'; }, { persist:false }); }
+    if (f) { const [k, ...v] = f.dataset.filter.split(':'); store.update(s => { s.filter = [k, v.join(':')]; s.tab = 'list'; }, { persist:false }); requestAnimationFrame(() => scrollTo(0, 0)); }
+    const tk = ev.target.closest('.crow2.tok'); if (tk && !ev.target.closest('button')) actions['token-img'](tk);
   });
   document.addEventListener('change', ev => {
     const el = ev.target;
@@ -3974,7 +3990,7 @@ function bindEvents() {
   // ツールチップと画像プレビュー
   document.addEventListener('click', ev => {
     const r = ev.target.closest?.('.list1 .crow2[data-id]');
-    if (innerWidth > 760 || !r || ev.target.closest('.acts,.qty2,.star')) return;
+    if (innerWidth > 760 || !r || ev.target.closest('.acts,.qty2,.stars')) return;
     ev.preventDefault(); ev.stopPropagation(); openImage(rowEntry(r));
   }, true);
   document.body.insertAdjacentHTML('beforeend', '<div id="jump"><button data-j="-1" aria-label="前の枠">▲</button><button data-j="1" aria-label="次の枠">▼</button></div>');
@@ -3984,6 +4000,8 @@ function bindEvents() {
     const y = dir > 0 ? tops.filter(t => t > 4).sort((a,b) => a-b)[0] : tops.filter(t => t < -4).sort((a,b) => b-a)[0];
     if (y != null) scrollBy({ top:y, behavior:'smooth' });
   };
+  const setSh = () => document.documentElement.style.setProperty('--sh', ($('#stick')?.offsetHeight || 0) + 'px');
+  addEventListener('scroll', () => requestAnimationFrame(setSh), { passive:true }); addEventListener('resize', setSh);
   const tip = $('#tip'), pv = $('#preview');
   document.addEventListener('mousemove', ev => {
     const t = ev.target.closest?.('[data-tip]');
